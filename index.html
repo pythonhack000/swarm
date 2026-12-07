@@ -118,6 +118,8 @@ form .btn{justify-self:start;margin-top:8px}
 .contact.done form{display:none}
 .contact.done .sent{display:block}
 .sent .btn{display:inline-block;margin-top:22px;text-decoration:none}
+.sent-text{margin:18px 0 0;padding:14px 18px;background:var(--field);border-radius:8px 14px 10px 12px;font:inherit;font-size:15px;
+  white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text);user-select:all;max-width:46ch}
 footer{display:flex;align-items:center;gap:14px;padding:26px 0 34px;color:var(--muted);font-size:14px}
 footer img{width:46px;height:46px}
 footer b{color:var(--text);font-weight:800;display:block}
@@ -280,7 +282,9 @@ html[lang=ru] .lang [data-lang=ru]::after,html[lang=en] .lang [data-lang=en]::af
 .letter p{margin:16px 0 0;color:var(--text);font-size:16px;max-width:30ch}
 .letter-stamp{position:absolute;right:18px;bottom:18px;font-size:25px;font-weight:800;letter-spacing:.05em;padding:3px 14px;color:var(--doodle);
   border:3.5px solid currentColor;border-radius:10px 6px 12px 5px;transform:rotate(-12deg);filter:url(#txt-ink);
-  animation:stamp .45s cubic-bezier(.2,1.6,.4,1) .35s both}
+  transform-origin:85% 70%;animation:stamp .45s cubic-bezier(.2,1.6,.4,1) .35s both}
+/* the stamp slams in from big: never let it push the page sideways on a phone */
+.mail{overflow-x:clip}
 @keyframes stamp{from{opacity:0;transform:rotate(-12deg) scale(2.6)}}
 .mail-verdict{grid-column:1/-1;font-size:20px;font-weight:700;line-height:1.4;max-width:62ch;margin:0;color:var(--text)}
 .mail-verdict:empty{display:none}
@@ -518,7 +522,7 @@ html[lang=ru] .lang [data-lang=ru]::after,html[lang=en] .lang [data-lang=en]::af
           <label><span data-i18n="fTask">Задача</span><span class="field hand"><textarea name="task" data-i18n-ph="fTaskPh" placeholder="Что автоматизировать или что защитить"></textarea></span></label>
           <button class="btn hand" type="submit" data-i18n="send">Отправить</button>
         </form>
-        <div class="sent"><h2 data-i18n="sentTitle">Почти готово</h2><p class="lead" data-i18n="sentLead">Заявка скопирована. Откройте Telegram и вставьте её одним сообщением, Хозяин прочитает лично.</p><a class="btn hand" href="https://t.me/sabr_sf0" target="_blank" rel="noopener" data-i18n="sentTg">Открыть Telegram</a></div>
+        <div class="sent"><h2 data-i18n="sentTitle">Почти готово</h2><p class="lead" data-i18n="sentLead">Заявка ниже, мы уже скопировали её. Откройте Telegram и вставьте одним сообщением, Хозяин прочитает лично.</p><pre class="sent-text hand" id="sentText"></pre><a class="btn hand" href="https://t.me/sabr_sf0" target="_blank" rel="noopener" data-i18n="sentTg">Открыть Telegram</a></div>
       </div>
     </section>
     <svg class="rule" viewBox="0 0 1000 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0,4.6 Q0,4.6 12,4.3 Q25,3.9 38,4.7 Q50,5.5 62,4.8 Q75,4.2 88,4.0 Q100,3.7 112,4.6 Q125,5.5 138,6.8 Q150,8.2 162,7.9 Q175,7.6 188,7.5 Q200,7.4 212,6.0 Q225,4.6 238,5.4 Q250,6.2 262,5.5 Q275,4.8 288,4.6 Q300,4.3 312,4.1 Q325,4.0 338,4.2 Q350,4.5 362,6.4 Q375,8.2 388,8.0 Q400,7.7 412,7.7 Q425,7.6 438,7.6 Q450,7.6 462,6.0 Q475,4.4 488,4.7 Q500,5.0 512,5.8 Q525,6.7 538,6.9 Q550,7.2 562,7.5 Q575,7.8 588,7.9 Q600,8.0 612,5.9 Q625,3.9 638,5.2 Q650,6.6 662,6.7 Q675,6.9 688,6.5 Q700,6.0 712,5.2 Q725,4.3 738,5.1 Q750,5.9 762,4.9 Q775,3.9 788,6.1 Q800,8.3 812,8.1 Q825,7.9 838,7.1 Q850,6.2 862,5.6 Q875,5.0 888,6.5 Q900,8.1 912,7.3 Q925,6.4 938,7.2 Q950,8.0 962,7.9 Q975,7.8 988,6.9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
@@ -550,7 +554,7 @@ const STRINGS = {
     formTitle: "Расскажите, что болит", formLead: "Хозяин прочитает лично. Ответим в течение дня.",
     fName: "Имя", fContact: "Как связаться", fContactPh: "Telegram или почта", fTask: "Задача",
     fTaskPh: "Что автоматизировать или что защитить", send: "Отправить", sentTitle: "Почти готово", sentTg: "Открыть Telegram",
-    sentLead: "Заявка скопирована. Откройте Telegram и вставьте её одним сообщением, Хозяин прочитает лично.", footer: "Автоматизация и кибербезопасность", direct: "Или сразу в Telegram:",
+    sentLead: "Заявка ниже, мы уже скопировали её. Откройте Telegram и вставьте одним сообщением, Хозяин прочитает лично.", footer: "Автоматизация и кибербезопасность", direct: "Или сразу в Telegram:",
     away: "эй, вернись", back: "о, вернулся",
     console: "Полез в devtools? Нам такие нужны.", consoleHow: "Напиши через форму на сайте и добавь слово «консоль».",
   },
@@ -564,7 +568,7 @@ const STRINGS = {
     formTitle: "Tell us what hurts", formLead: "The Overmind reads every request. We reply within a day.",
     fName: "Name", fContact: "How to reach you", fContactPh: "Telegram or email", fTask: "The job",
     fTaskPh: "What to automate or what to protect", send: "Send", sentTitle: "Almost there", sentTg: "Open Telegram",
-    sentLead: "Your request is copied. Open Telegram and paste it as one message, the Overmind reads it himself.", footer: "Automation and cybersecurity", direct: "Or straight to Telegram:",
+    sentLead: "Your request is below and already copied. Open Telegram and paste it as one message, the Overmind reads it himself.", footer: "Automation and cybersecurity", direct: "Or straight to Telegram:",
     away: "hey, come back", back: "oh, you're back",
     console: "Poking around in devtools? We need people like you.", consoleHow: "Write to us through the form and mention “console”.",
   },
@@ -1209,12 +1213,18 @@ $$("#form input, #form textarea").forEach(field => {
 function copyRequest() {
   const f = $("#form").elements;
   const text = [`${t("fName")}: ${f.name.value.trim()}`, `${t("fContact")}: ${f.contact.value.trim()}`, `${t("fTask")}: ${f.task.value.trim()}`].join("\n");
-  if (navigator.clipboard && isSecureContext) return navigator.clipboard.writeText(text).catch(err => console.warn("clipboard refused:", err));
-  const area = Object.assign(document.createElement("textarea"), {value: text});
+  $("#sentText").textContent = text;   // shown in the panel too, so it can be copied by hand if the browser refuses
+  if (navigator.clipboard && isSecureContext) navigator.clipboard.writeText(text).catch(() => copyByHand(text));
+  else copyByHand(text);
+}
+function copyByHand(text) {
+  const area = Object.assign(document.createElement("textarea"), {value: text, readOnly: true});
+  area.style.cssText = "position:fixed;opacity:0";
   document.body.append(area);
   area.select();
-  document.execCommand("copy");
+  const copied = document.execCommand("copy");
   area.remove();
+  if (!copied) console.warn("clipboard refused: the request is shown in the panel to copy by hand");
 }
 $("#form").addEventListener("submit", e => {
   e.preventDefault();
